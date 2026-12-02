@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choi Eunhwa Portfolio</title>
+<meta name="description" content="UX/UI · BX 디자이너 최은화의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, precise, airy — a designer's index, not a poster
+   IDEA   scattered dots find a baseline: standards make meaning land
+   PICTURE dots gather into the title baseline; one yellow dot lands as the full stop
+   COLOUR warm off-white, ink, one yellow dot (#E4DE5E) as the signature
+   TYPE   Inter Light/Medium for headings, Noto Sans KR for Korean
+   LAYOUT 1760 grid: 480 | 584 | 32 | 584 | 80, same lines in every section */
+:root{
+  --u:calc(100vw / 1920);
+  color-scheme:light;
+  --bg:#FAFAF7; --ink:#1F1F1F; --sub:#6B6B66; --line:#D9D9D3;
+  --yel:#E4DE5E; --dot:#BDBDB7;
+  --pad:calc(80*var(--u));
+  --en:"Inter",system-ui,-apple-system,sans-serif;
+  --ko:"Noto Sans KR","Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(96*var(--u))}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16*var(--u))/1.55 var(--ko);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{padding-inline:var(--pad)}
+.grid{display:grid;grid-template-columns:480fr 584fr 32fr 584fr 80fr}
+
+/* GNB */
+.gnb{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;height:calc(96*var(--u));padding-inline:var(--pad);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.gnb.solid{background:rgba(250,250,247,.86);backdrop-filter:blur(calc(10*var(--u)));-webkit-backdrop-filter:blur(calc(10*var(--u)));border-color:var(--line)}
+.mark{display:flex;align-items:center;gap:calc(9*var(--u))}
+.mark i{width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;background:var(--ink)}
+.mark b{width:calc(26*var(--u));height:calc(8*var(--u));border-radius:calc(4*var(--u));background:var(--ink)}
+.menu{display:flex;gap:calc(48*var(--u));font:400 calc(15*var(--u)) var(--en)}
+.menu a{position:relative;padding:calc(12*var(--u)) 0}
+.menu a::after{content:"";position:absolute;left:50%;bottom:2px;width:calc(6*var(--u));height:calc(6*var(--u));margin-left:-calc(3*var(--u));border-radius:50%;background:var(--yel);opacity:0;transform:translateY(calc(4*var(--u)));transition:.3s}
+.menu a:hover::after,.menu a.on::after{opacity:1;transform:none}
+
+/* HERO */
+.hero{position:relative;height:calc(1080*var(--u));overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.title{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);margin:0;font:300 calc(109*var(--u))/1 var(--en);letter-spacing:-.02em;text-transform:uppercase;display:grid;width:max-content}
+.title span{display:block}
+.title .b{font-weight:500;justify-self:end;position:relative}
+.title .stop{display:inline-block;width:.3em}
+.title .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+
+/* SECTION HEAD */
+.sec{padding-top:calc(160*var(--u))}
+.h2{margin:0 0 calc(96*var(--u));font:300 calc(96*var(--u))/1 var(--en);letter-spacing:-.03em;display:flex;align-items:flex-end;gap:calc(14*var(--u))}
+.h2::after{content:"";width:calc(18*var(--u));height:calc(18*var(--u));flex:none;border-radius:50%;background:var(--yel)}
+
+/* PROJECT */
+.cards{grid-column:2/5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(100% * 32 / 1200);row-gap:calc(72*var(--u))}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e9e4}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.thumb .h{opacity:0}
+.card:hover .h,.card:focus-visible .h{opacity:1}
+.card:hover .d{transform:scale(1.04)}
+.cap{padding-top:calc(16*var(--u))}
+.cap .r{display:flex;justify-content:space-between;align-items:baseline;gap:calc(16*var(--u))}
+.cap .n{font:400 calc(24*var(--u))/1.4 var(--ko)}
+.cap .no,.cap .c{font:400 calc(16*var(--u))/1.5 var(--en);color:var(--sub)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:calc(6*var(--u))}
+
+/* PROFILE */
+.photo{grid-column:1/2;width:calc(400*var(--u))}
+.about{grid-column:2/6}
+.lab{font:500 calc(13*var(--u)) var(--en);letter-spacing:.1em;color:var(--sub);margin:0 0 calc(20*var(--u))}
+.info{display:grid;grid-template-columns:616fr 664fr;row-gap:calc(40*var(--u));padding-top:calc(12*var(--u));margin:0}
+.info div{display:grid;gap:calc(8*var(--u))}
+.info dt{font:400 calc(16*var(--u)) var(--en);color:var(--sub)}
+.info dd{margin:0;font:400 calc(20*var(--u))/1.5 var(--ko)}
+.story{margin-top:calc(96*var(--u))}
+.row{border-top:1px solid var(--line);cursor:default}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .t{display:grid;grid-template-columns:616fr 664fr;align-items:center;padding:calc(24*var(--u)) 0;width:100%;background:none;border:0;color:inherit;text-align:left;cursor:pointer}
+.row .num{font:400 calc(16*var(--u)) var(--en);color:var(--sub);display:flex;align-items:center;gap:calc(14*var(--u))}
+.row .num::after{content:"";width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:var(--yel);transform:scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.row .q{font:400 calc(20*var(--u))/1.5 var(--ko)}
+.row .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
+.row .more>div{overflow:hidden;display:grid;grid-template-columns:616fr 664fr}
+.row .more p{grid-column:2;margin:0;padding-bottom:calc(6*var(--u));font:400 calc(17*var(--u))/1.7 var(--ko);color:var(--sub);max-width:calc(640*var(--u))}
+.row .more small{grid-column:2;display:block;padding-bottom:calc(28*var(--u));font:400 calc(13*var(--u)) var(--en);color:#8a8a84}
+.row.open .more{grid-template-rows:1fr}
+.row.open .num::after{transform:scale(1)}
+@media (hover:hover){.row:hover .more{grid-template-rows:1fr}.row:hover .num::after{transform:scale(1)}}
+
+/* CONTACT + FOOTER */
+.contact{grid-column:4/6;display:grid;gap:calc(24*var(--u))}
+.contact .lab{margin:0 0 calc(10*var(--u))}
+.contact a{display:flex;justify-content:space-between;align-items:center;font:400 calc(22*var(--u)) var(--en);padding-block:calc(4*var(--u))}
+.contact a span:last-child{transition:transform .3s}
+.contact a:hover span:last-child{transform:translate(calc(3*var(--u)),-calc(3*var(--u)))}
+.contact a:hover span:first-child{text-decoration:underline;text-underline-offset:calc(5*var(--u))}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:calc(120*var(--u)) var(--pad) calc(48*var(--u));font:400 calc(13*var(--u)) var(--en);color:var(--sub)}
+.foot .mark i,.foot .mark b{background:var(--ink)}
+
+/* TOP */
+.top{position:fixed;right:var(--pad);bottom:calc(40*var(--u));z-index:20;width:calc(64*var(--u));height:calc(64*var(--u));border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-content:center;justify-items:center;gap:2px;font:400 calc(10*var(--u)) var(--en);letter-spacing:.06em;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(calc(8*var(--u)));transition:opacity .3s,transform .3s,background .25s,color .25s}
+.top i{font:400 calc(18*var(--u))/1 var(--en);font-style:normal}
+.top.show{opacity:1;pointer-events:auto;transform:none}
+.top:hover{background:var(--ink);color:#fff}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(calc(24*var(--u)));transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+/* TABLET / MOBILE */
+@media (max-width:1024px){
+  :root{--u:1px;--pad:clamp(20px,4.17vw,40px)}
+  .hero{height:100svh;min-height:600px}
+  .title{font-size:clamp(26px,7vw,72px)}
+  .h2{font-size:clamp(48px,8vw,80px)}
+  .contact a{font-size:20px}
+  .photo{width:min(300px,70%)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .cards,.about,.photo,.contact{grid-column:1}
+  .photo{width:min(300px,70%);margin-bottom:48px}
+  .h2{margin-bottom:56px}
+  .sec{padding-top:120px}
+  .info,.row .t,.row .more>div{grid-template-columns:120px minmax(0,1fr)}
+  .info div{grid-column:1/3;grid-template-columns:120px minmax(0,1fr);gap:0 0}
+  .info dd{font-size:18px}
+}
+@media (max-width:640px){
+  .gnb{height:72px}.menu{gap:28px}
+  .title{font-size:calc((100vw - 56px) / 10.6)}
+  .cards{grid-template-columns:minmax(0,1fr);row-gap:48px}
+  .cap .n{font-size:20px}
+  .info div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .row .t,.row .more>div{grid-template-columns:44px minmax(0,1fr)}
+  .row .q{font-size:18px}
+  .row .num::after{display:none}
+  .foot{padding-top:96px;flex-direction:column;align-items:flex-start;gap:16px}
+  .top{width:52px;height:52px;bottom:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="gnb" id="gnb">
+  <a href="#top" class="mark" id="homeMark" aria-label="EUNHWA CHOI · 맨 위로"><i></i><i></i><b></b></a>
+  <nav class="menu" aria-label="주요 메뉴">
+    <a href="#project">Project</a>
+    <a href="#profile">Profile</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="소개">
+    <svg id="sig" aria-hidden="true"></svg>
+    <h1 class="title">
+      <span>Setting</span>
+      <span class="b">Standards,</span>
+      <span id="last">So meaning lands<i class="stop" id="stop"></i><i class="bl" id="bl"></i></span>
+    </h1>
+  </section>
+
+  <section class="sec wrap" id="project">
+    <h2 class="h2 rv">Project</h2>
+    <div class="grid">
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="profile">
+    <h2 class="h2 rv">Profile</h2>
+    <div class="grid">
+      <img class="photo rv" src="img/profile.png" alt="최은화 프로필 사진" width="400" height="347">
+      <div class="about">
+        <p class="lab rv">INFO</p>
+        <dl class="info rv">
+          <div><dt>Name</dt><dd>최은화 · Choi Eunhwa</dd></div>
+          <div><dt>Birth</dt><dd>2005. 03. 11.</dd></div>
+          <div><dt>Education</dt><dd>계원예술대학교 디지털미디어디자인과 (2025 –)</dd></div>
+          <div><dt>Field</dt><dd>UX/UI Design · BX Design</dd></div>
+          <div><dt>Tools</dt><dd>Figma · Illustrator · After Effects · Photoshop · Claude</dd></div>
+        </dl>
+        <div class="story rv">
+          <p class="lab">STORY</p>
+          <div id="story"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="contact">
+    <h2 class="h2 rv">Contact</h2>
+    <div class="grid">
+      <div class="contact rv">
+        <div>
+          <p class="lab">EMAIL</p>
+          <a href="mailto:ewa050311@naver.com"><span>ewa050311@naver.com</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <div>
+          <p class="lab">PHONE</p>
+          <a href="tel:01089270314"><span>010-8927-0314</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="mark" aria-hidden="true"><i></i><i></i><b></b></span>
+  <span>© 2026 CHOI EUNHWA. All rights reserved.</span>
+</footer>
+
+<button class="top" id="toTop" aria-label="맨 위로"><i>↑</i>TOP</button>
+
+<script>
+{
+const PROJECTS=[
+  {n:'Knok',c:'UX/UI · App',img:'knok'},
+  {n:'세탁특공대',c:'UX/UI · App Renewal',img:'laundry'},
+  {n:'aquí',c:'UX/UI · App · Team',img:'aqui',href:'https://yaeichemil.github.io/aqui/'},
+  {n:'스위스 관광 안내 웹',c:'Web · Tourism',img:'zermatt'},
+  {n:'SOCOA',c:'Web · Digital Archive',img:'socoa'},
+  {n:'키비주얼 & 이미지',c:'BX · Key Visual',img:'kv'}
+];
+const STORY=[
+  {q:'같은 시안, 다른 화면.',p:'같은 결과물도 사람마다 다르게 읽었다. 의도는 형태만으로 전해지지 않는다는 걸 알게 됐다.',t:'Knok · 팀 프로젝트'},
+  {q:'그리기 전에, 읽는 순서부터.',p:'화면보다 먼저, 무엇을 어떤 순서로 읽게 할지 정한다. 기준이 서 있으면 결과물이 달라져도 같은 뜻으로 읽힌다.',t:'세탁특공대'},
+  {q:'혼자 아는 기준에서, 함께 쓰는 기준으로.',p:'전공심화 커리큘럼을 통해 정보의 위계를 세우는 힘, 그 기준을 말과 글로 설명하는 힘, 기준을 함께 맞추는 힘을 쌓아 전달력 있는 디자이너로 성장하고 싶다.',t:'Typography · Logical Thinking & Writing'}
+];
+const pad=i=>String(i+1).padStart(2,'0');
+
+document.getElementById('cards').innerHTML=PROJECTS.map((p,i)=>{
+  const tag=p.href?'a':'div', at=p.href?` href="${p.href}" target="_blank" rel="noopener"`:' tabindex="0"';
+  return `<${tag} class="card rv"${at}>
+    <div class="thumb"><img class="d" src="img/${p.img}.jpg" alt="${p.n} 대표 이미지" loading="lazy"><img class="h" src="img/${p.img}-h.jpg" alt="" loading="lazy"></div>
+    <div class="cap"><div class="r"><span class="n">${p.n}</span><span class="no">${pad(i)}</span></div><div class="c">${p.c}</div></div>
+  </${tag}>`;}).join('');
+
+document.getElementById('story').innerHTML=STORY.map((s,i)=>`
+  <div class="row">
+    <button class="t" aria-expanded="false"><span class="num">${pad(i)}</span><span class="q">${s.q}</span></button>
+    <div class="more"><div><p>${s.p}</p><small>${s.t}</small></div></div>
+  </div>`).join('');
+document.querySelectorAll('.row .t').forEach(b=>b.addEventListener('click',()=>{
+  const r=b.parentElement, o=r.classList.toggle('open'); b.setAttribute('aria-expanded',o);
+}));
+
+/* GNB, TOP, active menu */
+const gnb=document.getElementById('gnb'), top=document.getElementById('toTop');
+const onScroll=()=>{const y=scrollY;gnb.classList.toggle('solid',y>40);top.classList.toggle('show',y>innerHeight*.6);};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('click',()=>{scrollTo({top:0,behavior:'smooth'});window.__replay&&window.__replay();});
+const links=[...document.querySelectorAll('.menu a')];
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+['project','profile'].forEach(id=>secObs.observe(document.getElementById(id)));
+
+/* reveal */
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+/* LANDING motion: scattered dots -> the title's baseline -> one yellow dot lands as the full stop */
+const svg=document.getElementById('sig'), NS='http://www.w3.org/2000/svg', hero=svg.parentElement, title=document.querySelector('.title');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647,(seed-1)/2147483646);
+const mk=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);svg.appendChild(e);return e;};
+const line=mk('rect',{height:1,fill:'#9A9A94',opacity:0});
+const N=26, dots=[];
+for(let i=0;i<N;i++){dots.push({u:rnd(),v:rnd(),s:.5+rnd()*.5,k:rnd(),el:mk('circle',{fill:'#BDBDB7'})});}
+const lead={el:mk('circle',{fill:'#E4DE5E'})};
+let G={};
+const geo=()=>{
+  const W=hero.clientWidth,H=hero.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const hr=hero.getBoundingClientRect(),tr=title.getBoundingClientRect(),lr=document.getElementById('last').getBoundingClientRect();
+  const st=document.getElementById('stop').getBoundingClientRect(),bl=document.getElementById('bl').getBoundingClientRect();
+  const fs=parseFloat(getComputedStyle(title).fontSize);
+  G={W,H,fs,by:bl.top-hr.top,x0:lr.left-hr.left,x1:lr.right-hr.left,sx:st.left-hr.left+st.width*.45,
+     box:{l:tr.left-hr.left-fs*.4,r:tr.right-hr.left+fs*.4,t:tr.top-hr.top-fs*.4,b:tr.bottom-hr.top+fs*.4}};
+  const R=Math.max(4,fs*.07);G.R=R;
+  dots.forEach(d=>{ // scatter outside the title box
+    let x,y,tries=0;do{x=G.W*(.06+d.u*.88);y=G.H*(.12+((d.v+tries*.37)%1)*.76);tries++;}while(tries<8&&x>G.box.l&&x<G.box.r&&y>G.box.t&&y<G.box.b);
+    if(x>G.box.l&&x<G.box.r&&y>G.box.t&&y<G.box.b)y=d.v<.5?G.box.t-20:G.box.b+20;
+    d.x0=x;d.y0=y;d.r0=R*(.8+d.s*1.1);
+    d.x1=G.x0-fs*.6+d.k*(G.x1-G.x0+fs*1.2);d.y1=G.by;d.r1=Math.max(1.5,R*.35);});
+  lead.x0=G.W*.86;lead.y0=G.H*.2;lead.r=R*1.15;lead.x1=G.sx;lead.y1=G.by-lead.r;
+};
+const ease={in:t=>t*t*t,out:t=>1-(1-t)**3,io:t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,land:t=>{const c=1.4;return 1+(c+1)*(t-1)**3+c*(t-1)**2;}};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const setC=(el,x,y,r,o)=>{el.setAttribute('cx',x);el.setAttribute('cy',y);el.setAttribute('r',Math.max(0,r));el.setAttribute('opacity',o);};
+const setLine=(a,o)=>{const w=(G.x1-G.x0+G.fs*1.2)*a;line.setAttribute('x',(G.x0+G.x1)/2-w/2);line.setAttribute('y',G.by-.5);line.setAttribute('width',Math.max(0,w));line.setAttribute('opacity',o);};
+let P=0; // progress 0..1 over the whole sequence
+const draw=p=>{
+  P=p;
+  const g=Math.min(1,p/.45);              // gather 0-.45
+  const m=Math.min(1,Math.max(0,(p-.4)/.2)); // merge into the line .4-.6
+  const l=Math.min(1,Math.max(0,(p-.5)/.3)); // lead lands .5-.8
+  const f=Math.min(1,Math.max(0,(p-.78)/.22)); // line fades .78-1
+  dots.forEach((d,i)=>{const k=ease.io(Math.min(1,Math.max(0,g*1.25-d.k*.25)));
+    setC(d.el,lerp(d.x0,d.x1,k),lerp(d.y0,d.y1,k),lerp(d.r0,d.r1,k)*(1-m),1-m*.9);});
+  setLine(ease.out(Math.min(1,g*1.1)),(g>0?.9:0)*(1-f));
+  const k=ease.land(l);setC(lead.el,lerp(lead.x0,lead.x1,k),lerp(lead.y0,lead.y1,k),lead.r,1);
+};
+let raf=0;
+const play=(dur=3200,delay=500)=>{cancelAnimationFrame(raf);const t0=performance.now()+delay;draw(0);
+  const step=now=>{const p=Math.min(1,Math.max(0,(now-t0)/dur));draw(p);if(p<1)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);};
+const start=()=>{geo();if(reduce)draw(1);else play();};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{geo();draw(P);},120);});
+let busy=false;title.addEventListener('mouseenter',()=>{if(reduce||P<1||busy)return;busy=true;play(2600,0);setTimeout(()=>busy=false,2800);});
+window.__replay=()=>{if(reduce)return;const go=()=>{busy=true;play(3200,200);setTimeout(()=>busy=false,3600);};
+  if(scrollY<10)return go();const chk=()=>{if(scrollY<10){removeEventListener('scroll',chk);go();}};addEventListener('scroll',chk,{passive:true});};
+document.getElementById('homeMark').addEventListener('click',()=>window.__replay());
+}
+</script>
+</body>
+</html>
