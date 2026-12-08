@@ -25,8 +25,8 @@
   --ko:"Noto Sans KR","Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(96*var(--u))}
-body{margin:0;background:var(--bg);color:var(--ink);font:calc(16*var(--u))/1.55 var(--ko);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;scroll-padding-top:calc(96*var(--u))}
+body{margin:0;letter-spacing:-.02em;background:var(--bg);color:var(--ink);font:calc(16*var(--u))/1.55 var(--ko);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 .wrap{padding-inline:var(--pad)}
@@ -40,7 +40,7 @@ img{display:block;max-width:100%;height:auto}
 .mark b{width:calc(26*var(--u));height:calc(8*var(--u));border-radius:calc(4*var(--u));background:var(--ink)}
 .menu{display:flex;gap:calc(48*var(--u));font:400 calc(15*var(--u)) var(--en)}
 .menu a{position:relative;padding:calc(12*var(--u)) 0}
-.menu a::after{content:"";position:absolute;left:50%;bottom:2px;width:calc(6*var(--u));height:calc(6*var(--u));margin-left:-calc(3*var(--u));border-radius:50%;background:var(--yel);opacity:0;transform:translateY(calc(4*var(--u)));transition:.3s}
+.menu a::after{content:"";position:absolute;left:50%;bottom:2px;width:calc(6*var(--u));height:calc(6*var(--u));margin-left:calc(-3*var(--u));border-radius:50%;background:var(--yel);opacity:0;transform:translateY(calc(4*var(--u)));transition:.3s}
 .menu a:hover::after,.menu a.on::after{opacity:1;transform:none}
 
 /* HERO */
@@ -48,13 +48,14 @@ img{display:block;max-width:100%;height:auto}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .title{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);margin:0;font:300 calc(109*var(--u))/1 var(--en);letter-spacing:-.02em;text-transform:uppercase;display:grid;width:max-content}
 .title span{display:block}
-.title .b{font-weight:500;justify-self:end;position:relative}
+.title .b{justify-self:end;position:relative}
+.title .w{font-style:normal;font-weight:500}
 .title .stop{display:inline-block;width:.3em}
 .title .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
 
 /* SECTION HEAD */
 .sec{padding-top:calc(160*var(--u))}
-.h2{margin:0 0 calc(96*var(--u));font:300 calc(96*var(--u))/1 var(--en);letter-spacing:-.03em;display:flex;align-items:flex-end;gap:calc(14*var(--u))}
+.h2{margin:0 0 calc(96*var(--u));font:300 calc(96*var(--u))/1 var(--en);letter-spacing:-.02em;display:flex;align-items:flex-end;gap:calc(14*var(--u))}
 .h2::after{content:"";width:calc(18*var(--u));height:calc(18*var(--u));flex:none;border-radius:50%;background:var(--yel)}
 
 /* PROJECT */
@@ -74,7 +75,7 @@ img{display:block;max-width:100%;height:auto}
 /* PROFILE */
 .photo{grid-column:1/2;width:calc(400*var(--u))}
 .about{grid-column:2/6}
-.lab{font:500 calc(13*var(--u)) var(--en);letter-spacing:.1em;color:var(--sub);margin:0 0 calc(20*var(--u))}
+.lab{font:500 calc(13*var(--u)) var(--en);letter-spacing:-.02em;color:var(--sub);margin:0 0 calc(20*var(--u))}
 .info{display:grid;grid-template-columns:616fr 664fr;row-gap:calc(40*var(--u));padding-top:calc(12*var(--u));margin:0}
 .info div{display:grid;gap:calc(8*var(--u))}
 .info dt{font:400 calc(16*var(--u)) var(--en);color:var(--sub)}
@@ -105,7 +106,7 @@ img{display:block;max-width:100%;height:auto}
 .foot .mark i,.foot .mark b{background:var(--ink)}
 
 /* TOP */
-.top{position:fixed;right:var(--pad);bottom:calc(40*var(--u));z-index:20;width:calc(64*var(--u));height:calc(64*var(--u));border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-content:center;justify-items:center;gap:2px;font:400 calc(10*var(--u)) var(--en);letter-spacing:.06em;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(calc(8*var(--u)));transition:opacity .3s,transform .3s,background .25s,color .25s}
+.top{position:fixed;right:var(--pad);bottom:calc(40*var(--u));z-index:20;width:calc(64*var(--u));height:calc(64*var(--u));border-radius:50%;border:0;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.08);color:var(--ink);display:grid;place-content:center;justify-items:center;gap:2px;font:400 calc(10*var(--u)) var(--en);letter-spacing:-.02em;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(calc(8*var(--u)));transition:opacity .3s,transform .3s,background .25s,color .25s}
 .top i{font:400 calc(18*var(--u))/1 var(--en);font-style:normal}
 .top.show{opacity:1;pointer-events:auto;transform:none}
 .top:hover{background:var(--ink);color:#fff}
@@ -134,7 +135,7 @@ img{display:block;max-width:100%;height:auto}
 }
 @media (max-width:640px){
   .gnb{height:72px}.menu{gap:28px}
-  .title{font-size:calc((100vw - 56px) / 10.6)}
+  .title{font-size:calc((100vw - 56px) / 13.4)}
   .cards{grid-template-columns:minmax(0,1fr);row-gap:48px}
   .cap .n{font-size:20px}
   .info div{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -160,9 +161,9 @@ img{display:block;max-width:100%;height:auto}
   <section class="hero" aria-label="소개">
     <svg id="sig" aria-hidden="true"></svg>
     <h1 class="title">
-      <span>Setting</span>
-      <span class="b">Standards,</span>
-      <span id="last">So meaning lands<i class="stop" id="stop"></i><i class="bl" id="bl"></i></span>
+      <span>I make <em class="w">rules</em></span>
+      <span class="b r">so everyone</span>
+      <span id="last">can read the message<i class="stop" id="stop"></i><i class="bl" id="bl"></i></span>
     </h1>
   </section>
 
@@ -178,7 +179,6 @@ img{display:block;max-width:100%;height:auto}
     <div class="grid">
       <img class="photo rv" src="img/profile.png" alt="최은화 프로필 사진" width="400" height="347">
       <div class="about">
-        <p class="lab rv">INFO</p>
         <dl class="info rv">
           <div><dt>Name</dt><dd>최은화 · Choi Eunhwa</dd></div>
           <div><dt>Birth</dt><dd>2005. 03. 11.</dd></div>
@@ -221,12 +221,12 @@ img{display:block;max-width:100%;height:auto}
 <script>
 {
 const PROJECTS=[
-  {n:'Knok',c:'UX/UI · App',img:'knok'},
-  {n:'세탁특공대',c:'UX/UI · App Renewal',img:'laundry'},
-  {n:'aquí',c:'UX/UI · App · Team',img:'aqui',href:'https://yaeichemil.github.io/aqui/'},
-  {n:'스위스 관광 안내 웹',c:'Web · Tourism',img:'zermatt'},
-  {n:'SOCOA',c:'Web · Digital Archive',img:'socoa'},
-  {n:'키비주얼 & 이미지',c:'BX · Key Visual',img:'kv'}
+  {n:'Knok',c:'Team · UX/UI · App · Watch Design',img:'knok',page:'works/knok.html'},
+  {n:'세탁특공대',c:'UX/UI · App Renewal Design',img:'laundry',page:'works/laundry.html'},
+  {n:'aquí',c:'Team · UX/UI · App Design',img:'aqui',page:'works/aqui.html'},
+  {n:'스위스 관광 안내 웹',c:'Web Design',img:'zermatt',page:'works/swiss.html'},
+  {n:'POISE',c:'UX/UI · Car Cluster · App Design',img:'poise',page:'works/poise.html'},
+  {n:'Shape & Color',c:'Website Design',img:'kv',page:'works/kv.html'}
 ];
 const STORY=[
   {q:'같은 시안, 다른 화면.',p:'같은 결과물도 사람마다 다르게 읽었다. 의도는 형태만으로 전해지지 않는다는 걸 알게 됐다.',t:'Knok · 팀 프로젝트'},
@@ -236,7 +236,7 @@ const STORY=[
 const pad=i=>String(i+1).padStart(2,'0');
 
 document.getElementById('cards').innerHTML=PROJECTS.map((p,i)=>{
-  const tag=p.href?'a':'div', at=p.href?` href="${p.href}" target="_blank" rel="noopener"`:' tabindex="0"';
+  const tag=(p.href||p.page)?'a':'div', at=p.href?` href="${p.href}" target="_blank" rel="noopener"`:p.page?` href="${p.page}"`:' tabindex="0"';
   return `<${tag} class="card rv"${at}>
     <div class="thumb"><img class="d" src="img/${p.img}.jpg" alt="${p.n} 대표 이미지" loading="lazy"><img class="h" src="img/${p.img}-h.jpg" alt="" loading="lazy"></div>
     <div class="cap"><div class="r"><span class="n">${p.n}</span><span class="no">${pad(i)}</span></div><div class="c">${p.c}</div></div>
